@@ -1,14 +1,22 @@
 class Solution {
 public:
     int mySqrt(int x) {
-        int i=1;
-        while(i<=x/i){
-            if(i*i>INT_MAX||i*i<INT_MIN){
-            return 0;
+        int l=0;
+        int r=x;
+        int ans=0;
+        while(l<=r){
+            long long mid=l+(r-l)/2;
+            if(mid*mid==x){
+                return mid;
+            }
+            else if(mid*mid<x){
+                ans=mid;
+                l=mid+1;
+            }
+            else{
+                r=mid-1;
+            }
         }
-            i++;
-        }
-        i--;
-        return i;
+        return  ans;
     }
 };
